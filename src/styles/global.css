@@ -316,3 +316,323 @@ html:not(.dark) .astro-code span {
   transform: translateX(-50%);
   margin-block: 2.25rem;
 }
+
+/* ==========================================================================
+   Motion System — Sharp Editorial & Technical Instrument Transitions
+   Tweak `--motion-scale` for global speed, or adjust any token below.
+   ========================================================================== */
+
+:root {
+  /* Master speed multiplier (1 = default, 0.7 = faster, 1.5 = slower) */
+  --motion-scale: 1.5;
+
+  /* Easing curves */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Text & scroll reveal timings */
+  --motion-heading-duration: 560ms;
+  --motion-heading-word-stagger: 42ms;
+  --motion-reveal-duration: 540ms;
+  --motion-stagger-duration: 460ms;
+  --motion-divider-duration: 620ms;
+
+  /* Hero entrance cascade delays */
+  --motion-hero-p1-delay: 140ms;
+  --motion-hero-p2-delay: 220ms;
+  --motion-hero-p3-delay: 300ms;
+
+  /* Telemetry & ASCII decode timings (also read by src/scripts/motion.ts) */
+  --motion-metric-duration: 680ms;
+  --motion-metric-stagger: 75ms;
+  --motion-ascii-duration: 680ms;
+
+  /* View Transitions & circular theme reveal */
+  --motion-page-out: 160ms;
+  --motion-page-in: 260ms;
+  --motion-morph-duration: 340ms;
+  --motion-theme-reveal: 460ms;
+}
+
+/* Active button tap feel */
+.btn-sharp:active,
+.btn-accent:active {
+  transform: translateY(1px);
+}
+
+/* Masked word rise for editorial headings */
+.tr-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.tr-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Keep headings hidden before motion.ts splits words so they never flash */
+html.js-motion [data-text-reveal]:not([data-text-prepared="true"]) {
+  opacity: 0;
+}
+
+html.js-motion [data-text-reveal] .tr-word {
+  opacity: 0;
+  transform: translate3d(0, 108%, 0);
+  transition:
+    transform calc(var(--motion-heading-duration) * var(--motion-scale)) var(--ease-out-expo),
+    opacity calc(var(--motion-heading-duration) * 0.75 * var(--motion-scale)) var(--ease-out-quart);
+  transition-delay: calc(
+    (var(--tr-base, 0ms) + var(--tr-i, 0) * var(--motion-heading-word-stagger)) * var(--motion-scale)
+  );
+}
+
+html.js-motion [data-text-reveal].is-visible .tr-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Restrained vertical fade-settle for paragraphs, cards & blocks */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity calc(var(--motion-reveal-duration) * 0.88 * var(--motion-scale)) var(--ease-out-quart),
+    transform calc(var(--motion-reveal-duration) * var(--motion-scale)) var(--ease-out-expo);
+  transition-delay: calc(var(--reveal-delay, 0ms) * var(--motion-scale));
+}
+
+html.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered children (e.g. StackIcons, focus area cards) */
+html.js-motion [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity calc(var(--motion-stagger-duration) * 0.82 * var(--motion-scale)) var(--ease-out-quart),
+    transform calc(var(--motion-stagger-duration) * var(--motion-scale)) var(--ease-out-expo);
+  transition-delay: calc(var(--stagger-delay, 0ms) * var(--motion-scale));
+}
+
+html.js-motion [data-reveal-stagger].is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Dashed section dividers draw smoothly from center */
+html.js-motion .section-divider[data-divider-reveal] {
+  transform: scaleX(0);
+  opacity: 0;
+  transform-origin: center;
+  transition:
+    transform calc(var(--motion-divider-duration) * var(--motion-scale)) var(--ease-out-expo),
+    opacity calc(var(--motion-divider-duration) * 0.52 * var(--motion-scale)) ease;
+}
+
+html.js-motion .section-divider[data-divider-reveal].is-visible {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Telemetry progress bars sweep from left in sync with tabular count-up */
+html.js-motion [data-metrics-group] [data-metric-bar] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform calc(var(--motion-metric-duration) * var(--motion-scale)) var(--ease-out-expo);
+  transition-delay: calc(var(--bar-delay, 0ms) * var(--motion-scale));
+}
+
+html.js-motion [data-metrics-group].is-visible [data-metric-bar] {
+  transform: scaleX(1);
+}
+
+[data-metric-value],
+[data-ascii-decode] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm pulsing status indicator dot */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}
+
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: status-ring 2.8s var(--ease-out-expo) infinite;
+}
+
+@keyframes status-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* Terminal cursor blink on navbar brand prompt on hover */
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.group:hover .terminal-cursor {
+  animation: terminal-blink 820ms steps(1, end) infinite;
+}
+
+/* Case-study reading progress hairline */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 50;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.9;
+  will-change: transform;
+}
+
+/* Carousel caption crossfade helper */
+[data-carousel-caption] {
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out-expo);
+}
+
+[data-carousel-caption].is-swapping {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+/* Copy-email confirmed visual flash */
+.btn-sharp.is-copied {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+:root.dark .btn-sharp.is-copied {
+  color: var(--accent-bright);
+}
+
+/* ==========================================================================
+   View Transitions — Astro Page Navigation & Circular Theme Reveal
+   ========================================================================== */
+
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(main-content) {
+  animation: page-fade-out calc(var(--motion-page-out) * var(--motion-scale)) var(--ease-out-quart) both;
+}
+
+::view-transition-new(main-content) {
+  animation: page-fade-in calc(var(--motion-page-in) * var(--motion-scale)) var(--ease-out-expo) both;
+}
+
+/* Keep smooth geometry morphs crisp */
+::view-transition-group(*) {
+  animation-duration: calc(var(--motion-morph-duration) * var(--motion-scale));
+  animation-timing-function: var(--ease-out-expo);
+}
+
+/* Circular clip-path reveal ONLY when toggling dark/light theme */
+html[data-theme-transition] * {
+  view-transition-name: none !important;
+}
+
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-theme-transition]::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-circle-reveal calc(var(--motion-theme-reveal) * var(--motion-scale)) var(--ease-out-expo) both;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+/* Respect reduced motion across every animation and transition */
+@media (prefers-reduced-motion: reduce) {
+  html.js-motion [data-text-reveal]:not([data-text-prepared="true"]),
+  html.js-motion [data-text-reveal] .tr-word,
+  html.js-motion [data-reveal],
+  html.js-motion [data-reveal-stagger] > *,
+  html.js-motion .section-divider[data-divider-reveal],
+  html.js-motion [data-metrics-group] [data-metric-bar] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .status-dot::after,
+  .group:hover .terminal-cursor {
+    animation: none !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+  }
+}

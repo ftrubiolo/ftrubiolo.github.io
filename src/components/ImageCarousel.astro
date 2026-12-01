@@ -9,9 +9,10 @@ export interface GalleryImage {
 interface Props {
   images: GalleryImage[];
   altPrefix: string;
+  transitionName?: string;
 }
 
-const { images, altPrefix } = Astro.props;
+const { images, altPrefix, transitionName } = Astro.props;
 const hasMultiple = images.length > 1;
 const firstCaption = images[0]?.caption ?? '';
 ---
@@ -19,11 +20,14 @@ const firstCaption = images[0]?.caption ?? '';
 {
   images.length === 1 && (
     <figure class="wide-column mt-8">
-      <div class="overflow-hidden rounded-[3px] border border-[var(--border)]">
+      <div
+        class="overflow-hidden rounded-[3px] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
+        transition:name={transitionName}
+      >
         <img
           src={withBase(images[0].src)}
           alt={images[0].caption || `${altPrefix} preview`}
-          class="block w-full object-cover"
+          class="block w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.008]"
           loading="lazy"
         />
       </div>
@@ -38,10 +42,19 @@ const firstCaption = images[0]?.caption ?? '';
 
 {
   hasMultiple && (
-    <figure class="wide-column mt-8" data-carousel data-index="0" data-count={images.length}>
-      <div class="group relative overflow-hidden rounded-[3px] border border-[var(--border)]">
+    <figure
+      class="wide-column mt-8"
+      tabindex="0"
+      data-carousel
+      data-index="0"
+      data-count={images.length}
+    >
+      <div
+        class="group relative overflow-hidden rounded-[3px] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
+        transition:name={transitionName}
+      >
         <div
-          class="flex transition-transform duration-300 ease-out"
+          class="flex transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
           data-carousel-track
         >
           {images.map((img, idx) => (
@@ -60,9 +73,16 @@ const firstCaption = images[0]?.caption ?? '';
           type="button"
           data-carousel-prev
           aria-label="Previous image"
-          class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-opacity hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+          class="group/btn absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer"
         >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            class="transition-transform duration-150 group-hover/btn:-translate-x-0.5"
+            aria-hidden="true"
+          >
             <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
           </svg>
         </button>
@@ -71,9 +91,16 @@ const firstCaption = images[0]?.caption ?? '';
           type="button"
           data-carousel-next
           aria-label="Next image"
-          class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-opacity hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+          class="group/btn absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer"
         >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            class="transition-transform duration-150 group-hover/btn:translate-x-0.5"
+            aria-hidden="true"
+          >
             <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
           </svg>
         </button>
@@ -96,7 +123,7 @@ const firstCaption = images[0]?.caption ?? '';
               aria-label={`Slide ${idx + 1}`}
               data-carousel-dot={idx}
               class:list={[
-                'h-1.5 rounded-[1px] transition-all cursor-pointer',
+                'h-1.5 rounded-[1px] transition-all duration-200 ease-out cursor-pointer',
                 idx === 0 ? 'w-5 bg-[var(--accent)]' : 'w-2 bg-[var(--border-strong)] hover:bg-[var(--text-muted)]',
               ]}
             />
@@ -115,7 +142,10 @@ const firstCaption = images[0]?.caption ?? '';
     function goTo(carousel, nextIdx) {
       const count = Number(carousel.getAttribute('data-count') || '0');
       if (count <= 1) return;
+      const prevIdx = Number(carousel.getAttribute('data-index') || '0');
       const idx = ((nextIdx % count) + count) % count;
+      if (idx === prevIdx) return;
+
       carousel.setAttribute('data-index', String(idx));
 
       const track = carousel.querySelector('[data-carousel-track]');
@@ -125,8 +155,15 @@ const firstCaption = images[0]?.caption ?? '';
 
       const slides = carousel.querySelectorAll('[data-carousel-slide]');
       const captionEl = carousel.querySelector('[data-carousel-caption]');
-      if (captionEl && slides[idx]) {
-        captionEl.textContent = slides[idx].getAttribute('data-caption') || '';
+      if (captionEl instanceof HTMLElement && slides[idx]) {
+        const nextCaption = slides[idx].getAttribute('data-caption') || '';
+        window.clearTimeout(Number(captionEl.dataset.swapTimer || 0));
+        captionEl.classList.add('is-swapping');
+        const timer = window.setTimeout(() => {
+          captionEl.textContent = nextCaption;
+          captionEl.classList.remove('is-swapping');
+        }, 120);
+        captionEl.dataset.swapTimer = String(timer);
       }
 
       carousel.querySelectorAll('[data-carousel-dot]').forEach((dot, i) => {
@@ -156,6 +193,17 @@ const firstCaption = images[0]?.caption ?? '';
           goTo(carousel, Number(dot.getAttribute('data-carousel-dot') || '0'));
         }
       }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const active = document.activeElement;
+      if (!(active instanceof Element)) return;
+      const carousel = active.closest('[data-carousel]');
+      if (!carousel) return;
+
+      const current = Number(carousel.getAttribute('data-index') || '0');
+      goTo(carousel, e.key === 'ArrowLeft' ? current - 1 : current + 1);
     });
   })();
 </script>

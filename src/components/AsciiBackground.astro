@@ -1,12 +1,16 @@
-<!-- Persistent full-viewport ASCII topographic animation canvas (single unified background across all sections) -->
+<!-- Persistent full-viewport ASCII topographic animation canvas (single unified background across all sections and route transitions) -->
 <canvas
   id="ascii-bg-canvas"
+  transition:persist="ascii-bg"
   aria-hidden="true"
   class="fixed inset-0 z-0 h-full w-full pointer-events-none select-none"
 ></canvas>
 
 <script is:inline>
   (() => {
+    if (window.__asciiBgInit) return;
+    window.__asciiBgInit = true;
+
     const canvas = document.getElementById('ascii-bg-canvas');
     if (!(canvas instanceof HTMLCanvasElement)) return;
     const ctx = canvas.getContext('2d');
@@ -24,6 +28,11 @@
     let dpr = 1;
     let mouseX = -9999;
     let mouseY = -9999;
+    let scrollPhase = 0;
+    let targetScrollPhase = 0;
+    let pulseX = 0;
+    let pulseY = 0;
+    let pulseStart = -1;
     let baseColor = 'rgba(24, 26, 27, 0.085)';
     let accentColor = 'rgba(44, 182, 150, 0.24)';
 
@@ -50,28 +59,54 @@
       readColors();
     }
 
+    // Trigger a calm expanding emerald wave ripple across the ASCII field
+    window.__asciiPulse = (x, y) => {
+      if (reducedMotion) return;
+      pulseX = typeof x === 'number' ? x : width * 0.5;
+      pulseY = typeof y === 'number' ? y : height * 0.5;
+      pulseStart = performance.now();
+    };
+
     // Smooth dual-wave field producing restrained editorial contour lines
-    function fieldValue(x, y, t) {
+    function fieldValue(x, y, t, scrollOffset) {
       const nx = x * 0.075;
-      const ny = y * 0.11;
+      const ny = y * 0.11 + scrollOffset;
       const w1 = Math.sin(nx + t * 0.55) * Math.cos(ny - t * 0.35);
       const w2 = Math.sin((nx * 0.65 - ny * 0.8) + t * 0.4);
       const w3 = Math.cos((nx * 0.4 + ny * 0.5) - t * 0.25);
       return (w1 + w2 * 0.75 + w3 * 0.5) / 2.25;
     }
 
-    function drawFrame(t) {
+    function drawFrame(nowMs) {
+      const t = nowMs * 0.001;
+      scrollPhase += (targetScrollPhase - scrollPhase) * 0.12;
+
       ctx.clearRect(0, 0, width, height);
 
       // Gentle edge-weighted mask so the center reading column stays clean and effortless to scan
       const centerX = width * 0.5;
       const fadeRadius = Math.min(width * 0.44, 380);
 
+      // Active radial ripple state
+      let pulseRadius = -1;
+      let pulseStrength = 0;
+      if (pulseStart > 0) {
+        const elapsed = nowMs - pulseStart;
+        if (elapsed < 950) {
+          const p = elapsed / 950;
+          const eased = 1 - Math.pow(1 - p, 3);
+          pulseRadius = eased * Math.hypot(width, height) * 0.75;
+          pulseStrength = (1 - p) * 0.36;
+        } else {
+          pulseStart = -1;
+        }
+      }
+
       for (let r = 0; r < rows; r++) {
         const py = r * cellH;
         for (let c = 0; c < cols; c++) {
           const px = c * cellW;
-          const v = fieldValue(c, r, t);
+          const v = fieldValue(c, r, t, scrollPhase);
           // Map [-1, 1] -> [0, 1]
           const norm = (v + 1) * 0.5;
 
@@ -85,7 +120,20 @@
           const distSq = dxMouse * dxMouse + dyMouse * dyMouse;
           const nearMouse = distSq < 18000;
 
-          const intensity = norm * centerDamp + (nearMouse ? 0.16 * (1 - distSq / 18000) : 0);
+          // Expanding radial emerald ripple
+          let rippleBoost = 0;
+          if (pulseRadius > 0) {
+            const distPulse = Math.hypot(px - pulseX, py - pulseY);
+            const band = Math.abs(distPulse - pulseRadius);
+            if (band < 75) {
+              rippleBoost = pulseStrength * (1 - band / 75);
+            }
+          }
+
+          const intensity =
+            norm * centerDamp +
+            (nearMouse ? 0.16 * (1 - distSq / 18000) : 0) +
+            rippleBoost;
           if (intensity < 0.42) continue;
 
           const idx = Math.min(
@@ -95,8 +143,11 @@
           const ch = glyphs[idx];
           if (ch === ' ') continue;
 
-          // Sparse emerald contour crests like note.com accent + withspecific precision
-          const isCrest = intensity > 0.86 || (nearMouse && intensity > 0.7);
+          // Sparse emerald contour crests
+          const isCrest =
+            intensity > 0.86 ||
+            (nearMouse && intensity > 0.7) ||
+            rippleBoost > 0.12;
           ctx.fillStyle = isCrest ? accentColor : baseColor;
           ctx.fillText(ch, px, py);
         }
@@ -110,20 +161,33 @@
     function loop(now) {
       if (now - lastDraw >= frameInterval) {
         lastDraw = now;
-        drawFrame(now * 0.001);
+        drawFrame(now);
       }
       rafId = requestAnimationFrame(loop);
     }
 
     const observer = new MutationObserver(() => {
       readColors();
-      if (reducedMotion) drawFrame(1.4);
+      if (reducedMotion) drawFrame(1400);
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     window.addEventListener('resize', () => {
       resize();
-      if (reducedMotion) drawFrame(1.4);
+      if (reducedMotion) drawFrame(1400);
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        targetScrollPhase = window.scrollY * 0.0022;
+      },
+      { passive: true },
+    );
+
+    document.addEventListener('astro:after-swap', () => {
+      readColors();
+      targetScrollPhase = window.scrollY * 0.0022;
     });
 
     window.addEventListener(
@@ -145,8 +209,10 @@
     );
 
     resize();
+    targetScrollPhase = window.scrollY * 0.0022;
+    scrollPhase = targetScrollPhase;
     if (reducedMotion) {
-      drawFrame(1.4);
+      drawFrame(1400);
     } else {
       rafId = requestAnimationFrame(loop);
     }

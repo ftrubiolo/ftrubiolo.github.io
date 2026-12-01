@@ -4,12 +4,18 @@ import type { StackItem } from '../config/site';
 interface Props {
   items: StackItem[];
   compact?: boolean;
+  staggerBase?: number;
+  immediate?: boolean;
 }
 
-const { items, compact = false } = Astro.props;
+const { items, compact = false, staggerBase = 0, immediate = false } = Astro.props;
 ---
 
 <div
+  data-reveal-stagger
+  data-reveal-step={compact ? '24' : '30'}
+  data-reveal-base={String(staggerBase)}
+  data-reveal-immediate={immediate ? '' : undefined}
   class:list={[
     'flex flex-wrap items-center justify-center',
     compact ? 'mt-4 gap-1.5 sm:gap-2' : 'mt-9 gap-2.5 sm:gap-3.5',

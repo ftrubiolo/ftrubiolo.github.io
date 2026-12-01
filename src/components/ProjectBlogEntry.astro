@@ -43,29 +43,37 @@ const images =
 
 <article class="w-full">
   <!-- Centered blog-style project header inside clamp(0px, 95vw, 680px) -->
-  <div class="content-column text-center">
-    <h3 class="inline-block rounded-[2px] border border-[var(--border-strong)] bg-[var(--text)] px-3.5 py-1 text-lg font-semibold tracking-tight text-[var(--bg)] sm:text-xl">
+  <div class="content-column text-center" data-reveal>
+    <h3 class="inline-block rounded-[2px] border border-[var(--border-strong)] bg-[var(--text)] px-3.5 py-1 text-lg font-semibold tracking-tight text-[var(--bg)] sm:text-xl transition-transform duration-200 hover:-translate-y-0.5">
       <a href={href} class="hover:opacity-85 transition-opacity">
         {title}
       </a>
     </h3>
 
-    <div class="mt-2 font-mono text-sm font-medium text-[var(--text-secondary)]">
+    <div
+      data-ascii-decode
+      data-ascii-duration="340"
+      class="mt-2 font-mono text-sm font-medium text-[var(--text-secondary)]"
+    >
       {year}
     </div>
 
-    <StackIcons items={stackItems} compact />
+    <StackIcons items={stackItems} compact staggerBase={70} />
   </div>
 
   <!-- Narrative body constrained to clamp(0px, 95vw, 680px) -->
-  <div class="content-column mt-6 space-y-3.5 text-[15.5px] leading-[1.8] text-[var(--text-secondary)]">
+  <div
+    data-reveal
+    style="--reveal-delay: 80ms"
+    class="content-column mt-6 space-y-3.5 text-[15.5px] leading-[1.8] text-[var(--text-secondary)]"
+  >
     <p class="font-medium text-[var(--text)]">{tagline}</p>
     <p>{description}</p>
 
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-mono text-xs">
       <a
         href={href}
-        class="underline decoration-[var(--accent)] decoration-[1.5px] underline-offset-4 text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+        class="group inline-flex items-center gap-1 underline decoration-[var(--accent)] decoration-[1.5px] underline-offset-4 text-[var(--text)] hover:text-[var(--accent)] transition-colors"
       >
         {t.readCaseStudy}
       </a>
@@ -99,13 +107,13 @@ const images =
   </div>
 
   <!-- 1. Standalone full-bleed image / simple carousel in wider breakout column (clamp(0px, 95vw, 1200px)) -->
-  <ImageCarousel images={images} altPrefix={title} />
+  <ImageCarousel images={images} altPrefix={title} transitionName={`project-media-${slug}`} />
 
   <!-- 2. Telemetry & Specs constrained to text width (clamp(0px, 95vw, 680px)) -->
   <div class="content-column mt-6 space-y-4">
     {
       metrics.length > 0 && (
-        <div class="surface-card rounded-[3px] p-5 sm:p-6">
+        <div class="surface-card rounded-[3px] p-5 sm:p-6" data-reveal data-metrics-group>
           <div class="space-y-3">
             {metrics.map((metric) => (
               <div class="grid grid-cols-12 items-center gap-3 text-xs">
@@ -114,6 +122,7 @@ const images =
                 </span>
                 <div class="col-span-5 h-2.5 w-full overflow-hidden rounded-[1px] border border-[var(--border)] bg-[var(--surface-subtle)]">
                   <div
+                    data-metric-bar
                     class:list={[
                       'h-full rounded-[1px]',
                       metric.highlight ? 'bg-[var(--accent)]' : 'bg-[var(--text-muted)]/55',
@@ -121,7 +130,10 @@ const images =
                     style={`width: ${metric.ratio}%`}
                   />
                 </div>
-                <span class="col-span-2 text-right font-mono text-[11px] font-medium text-[var(--text)]">
+                <span
+                  data-metric-value
+                  class="col-span-2 text-right font-mono text-[11px] font-medium text-[var(--text)]"
+                >
                   {metric.value}
                 </span>
               </div>
@@ -131,7 +143,11 @@ const images =
       )
     }
 
-    <dl class="surface-card grid grid-cols-1 divide-y divide-[var(--border)] rounded-[3px] text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+    <dl
+      data-reveal
+      style="--reveal-delay: 80ms"
+      class="surface-card grid grid-cols-1 divide-y divide-[var(--border)] rounded-[3px] text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+    >
       <div class="px-4 py-3">
         <dt class="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{t.role}</dt>
         <dd class="mt-1 text-[var(--text)]">{role}</dd>
@@ -142,13 +158,13 @@ const images =
       </div>
       <div class="px-4 py-3">
         <dt class="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{t.status}</dt>
-        <dd class="mt-1 inline-flex items-center gap-1.5 text-[var(--text)]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+        <dd class="mt-1 inline-flex items-center gap-2 text-[var(--text)]">
+          <span class="status-dot" aria-hidden="true"></span>
           {status}
         </dd>
       </div>
     </dl>
   </div>
 
-  {showDivider && <hr class="section-divider mt-16 sm:mt-20" />}
+  {showDivider && <hr class="section-divider mt-16 sm:mt-20" data-divider-reveal />}
 </article>

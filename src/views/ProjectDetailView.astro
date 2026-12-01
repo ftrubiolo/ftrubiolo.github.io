@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StackIcons from '../components/StackIcons.astro';
 import { SITE, resolveStackItems, withBase } from '../config/site';
-import { UI, localizePath, type Lang } from '../i18n/translations';
+import { UI, localizePath, stripLangPrefix, type Lang } from '../i18n/translations';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -30,6 +30,7 @@ const {
   gallery,
 } = project.data;
 
+const slug = stripLangPrefix(project.id);
 const sectionHeadings = headings.filter((h) => h.depth === 2);
 const projectsIndexHref = withBase(localizePath('/projects', lang));
 const stackItems = resolveStackItems(stack);
@@ -42,6 +43,9 @@ const images =
 ---
 
 <BaseLayout lang={lang} title={`${title} — ${SITE.author}`} description={description}>
+  <!-- Top 2px reading progress hairline -->
+  <div class="reading-progress-bar" data-reading-progress aria-hidden="true"></div>
+
   <article class="relative w-full pt-12 pb-20 sm:pt-16">
     <!-- Floating left TOC rail aligned with navbar (left-8) -->
     <aside class="hidden xl:block xl:fixed xl:left-8 xl:top-20 xl:z-20 xl:w-44">
@@ -53,44 +57,51 @@ const images =
       </a>
 
       <nav aria-label="Case study sections" data-toc-nav class="mt-4 border-t border-[var(--border)] pt-4">
-        <ul class="space-y-2 text-xs">
-          <li>
-            <a
-              href="#overview"
-              data-toc-link="overview"
-              aria-current="location"
-              class="block py-0.5 font-medium text-[var(--accent-ink)] dark:text-[var(--accent-bright)] transition-colors"
-            >
-              {t.overview}
-            </a>
-          </li>
-          {
-            metrics.length > 0 && (
-              <li>
-                <a
-                  href="#metrics"
-                  data-toc-link="metrics"
-                  class="block py-0.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
-                >
-                  {t.telemetryNav}
-                </a>
-              </li>
-            )
-          }
-          {
-            sectionHeadings.map((h) => (
-              <li>
-                <a
-                  href={`#${h.slug}`}
-                  data-toc-link={h.slug}
-                  class="block py-0.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
-                >
-                  {h.text}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="relative border-l border-[var(--border)] pl-3">
+          <span
+            data-toc-indicator
+            aria-hidden="true"
+            class="pointer-events-none absolute -left-[1px] top-0 w-[1.5px] rounded-[1px] bg-[var(--accent)] opacity-0 transition-all duration-200 ease-out"
+          ></span>
+          <ul class="space-y-2 text-xs">
+            <li>
+              <a
+                href="#overview"
+                data-toc-link="overview"
+                aria-current="location"
+                class="block py-0.5 font-medium text-[var(--accent-ink)] dark:text-[var(--accent-bright)] transition-colors"
+              >
+                {t.overview}
+              </a>
+            </li>
+            {
+              metrics.length > 0 && (
+                <li>
+                  <a
+                    href="#metrics"
+                    data-toc-link="metrics"
+                    class="block py-0.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+                  >
+                    {t.telemetryNav}
+                  </a>
+                </li>
+              )
+            }
+            {
+              sectionHeadings.map((h) => (
+                <li>
+                  <a
+                    href={`#${h.slug}`}
+                    data-toc-link={h.slug}
+                    class="block py-0.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </nav>
     </aside>
 
@@ -106,28 +117,46 @@ const images =
       </div>
 
       <div class="text-center">
-        <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-          <span>{category}</span>
+        <div
+          data-reveal
+          data-reveal-immediate
+          class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]"
+        >
+          <span data-ascii-decode data-ascii-duration="360">{category}</span>
           <span aria-hidden="true" class="text-[var(--border-strong)]">/</span>
-          <span>{year}</span>
+          <span data-ascii-decode data-ascii-duration="320" data-ascii-delay="60">{year}</span>
           <span aria-hidden="true" class="text-[var(--border-strong)]">/</span>
-          <span class="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[var(--accent-ink)] dark:text-[var(--accent-bright)]">
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
-            {status}
+          <span class="inline-flex items-center gap-2 rounded-[2px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[var(--accent-ink)] dark:text-[var(--accent-bright)]">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-ascii-decode data-ascii-duration="340" data-ascii-delay="100">{status}</span>
           </span>
         </div>
 
-        <h1 class="mt-6 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
+        <h1
+          data-text-reveal
+          data-reveal-immediate
+          class="mt-6 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl"
+        >
           {title}
         </h1>
 
-        <p class="mt-3.5 text-base font-medium leading-snug text-[var(--text)] sm:text-lg">
+        <p
+          data-reveal
+          data-reveal-immediate
+          style="--reveal-delay: 120ms"
+          class="mt-3.5 text-base font-medium leading-snug text-[var(--text)] sm:text-lg"
+        >
           {tagline}
         </p>
 
-        <StackIcons items={stackItems} compact />
+        <StackIcons items={stackItems} compact staggerBase={180} immediate />
 
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs">
+        <div
+          data-reveal
+          data-reveal-immediate
+          style="--reveal-delay: 220ms"
+          class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs"
+        >
           <span class="text-[var(--text-muted)]">{t.role}: <span class="text-[var(--text)]">{role}</span></span>
           {
             liveUrl && (
@@ -135,7 +164,7 @@ const images =
                 href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                class="underline decoration-[var(--accent)] underline-offset-4 text-[var(--text)] hover:text-[var(--accent)]"
+                class="underline decoration-[var(--accent)] underline-offset-4 text-[var(--text)] hover:text-[var(--accent)] transition-colors"
               >
                 {t.liveDemo}
               </a>
@@ -147,7 +176,7 @@ const images =
                 href={repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                class="underline decoration-[var(--border-strong)] underline-offset-4 text-[var(--text-secondary)] hover:text-[var(--text)]"
+                class="underline decoration-[var(--border-strong)] underline-offset-4 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors"
               >
                 {t.source}
               </a>
@@ -162,8 +191,11 @@ const images =
       images.length > 0 && (
         <div class="wide-column mt-10 space-y-8">
           {images.map((img, idx) => (
-            <figure>
-              <div class="overflow-hidden rounded-[3px] border border-[var(--border)]">
+            <figure data-reveal={idx > 0 ? '' : undefined}>
+              <div
+                class="overflow-hidden rounded-[3px] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
+                transition:name={idx === 0 ? `project-media-${slug}` : undefined}
+              >
                 <img
                   src={withBase(img.src)}
                   alt={img.caption || `${title} (${idx + 1}/${images.length})`}
@@ -185,12 +217,15 @@ const images =
     {
       metrics.length > 0 && (
         <section id="metrics" class="content-column mt-8 scroll-mt-24">
-          <div class="surface-card rounded-[3px] p-5 sm:p-7">
+          <div class="surface-card rounded-[3px] p-5 sm:p-7" data-reveal data-metrics-group>
             <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <h2 class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+              <h2
+                data-ascii-decode
+                class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]"
+              >
                 {t.benchmarks}
               </h2>
-              <span class="font-mono text-[11px] text-[var(--text-muted)]">{year}</span>
+              <span data-ascii-decode class="font-mono text-[11px] text-[var(--text-muted)]">{year}</span>
             </div>
 
             <div class="mt-3 divide-y divide-[var(--border)]">
@@ -200,6 +235,7 @@ const images =
                   <span class="col-span-4 font-medium text-[var(--text)]">{m.label}</span>
                   <div class="col-span-5 h-2.5 overflow-hidden rounded-[1px] border border-[var(--border)] bg-[var(--surface-subtle)]">
                     <div
+                      data-metric-bar
                       class:list={[
                         'h-full rounded-[1px]',
                         m.highlight ? 'bg-[var(--accent)]' : 'bg-[var(--text-muted)]/60',
@@ -207,7 +243,9 @@ const images =
                       style={`width: ${m.ratio}%`}
                     />
                   </div>
-                  <span class="col-span-2 text-right font-mono text-[var(--text)]">{m.value}</span>
+                  <span data-metric-value class="col-span-2 text-right font-mono text-[var(--text)]">
+                    {m.value}
+                  </span>
                 </div>
               ))}
             </div>
@@ -224,77 +262,137 @@ const images =
 
   <script is:inline>
     (() => {
-      const nav = document.querySelector('[data-toc-nav]');
-      if (!nav) return;
+      if (window.__projectDetailBound) return;
+      window.__projectDetailBound = true;
 
-      const links = Array.from(nav.querySelectorAll('[data-toc-link]'));
-      const sections = links
-        .map((link) => {
-          const id = link.getAttribute('data-toc-link');
-          const el = id ? document.getElementById(id) : null;
-          return id && el ? { id, el, link } : null;
-        })
-        .filter(Boolean);
+      let controller = null;
 
-      if (sections.length === 0) return;
+      function setupProjectDetail() {
+        if (controller) {
+          controller.abort();
+          controller = null;
+        }
 
-      const activeClasses = ['font-medium', 'text-[var(--accent-ink)]', 'dark:text-[var(--accent-bright)]'];
-      const inactiveClasses = ['text-[var(--text-muted)]', 'hover:text-[var(--text)]'];
+        const progressBar = document.querySelector('[data-reading-progress]');
+        const nav = document.querySelector('[data-toc-nav]');
+        if (!progressBar && !nav) return;
 
-      let currentActiveId = '';
-      let rafId = 0;
+        controller = new AbortController();
+        const { signal } = controller;
 
-      function applyActive(id) {
-        if (id === currentActiveId) return;
-        currentActiveId = id;
+        const indicator = nav ? nav.querySelector('[data-toc-indicator]') : null;
+        const links = nav ? Array.from(nav.querySelectorAll('[data-toc-link]')) : [];
+        const sections = links
+          .map((link) => {
+            const id = link.getAttribute('data-toc-link');
+            const el = id ? document.getElementById(id) : null;
+            return id && el ? { id, el, link } : null;
+          })
+          .filter(Boolean);
 
-        for (const item of sections) {
-          const isActive = item.id === id;
-          if (isActive) {
-            item.link.classList.remove(...inactiveClasses);
-            item.link.classList.add(...activeClasses);
-            item.link.setAttribute('aria-current', 'location');
-          } else {
-            item.link.classList.remove(...activeClasses);
-            item.link.classList.add(...inactiveClasses);
-            item.link.removeAttribute('aria-current');
+        const activeClasses = ['font-medium', 'text-[var(--accent-ink)]', 'dark:text-[var(--accent-bright)]'];
+        const inactiveClasses = ['text-[var(--text-muted)]', 'hover:text-[var(--text)]'];
+
+        let currentActiveId = '';
+        let rafId = 0;
+
+        function moveIndicator(linkEl) {
+          if (!(indicator instanceof HTMLElement) || !(linkEl instanceof HTMLElement)) return;
+          const parent = indicator.parentElement;
+          if (!parent) return;
+          const linkRect = linkEl.getBoundingClientRect();
+          const parentRect = parent.getBoundingClientRect();
+          const top = linkRect.top - parentRect.top;
+          indicator.style.transform = `translateY(${top}px)`;
+          indicator.style.height = `${linkRect.height}px`;
+          indicator.style.opacity = '1';
+        }
+
+        function applyActive(id) {
+          if (id === currentActiveId) return;
+          currentActiveId = id;
+
+          for (const item of sections) {
+            const isActive = item.id === id;
+            if (isActive) {
+              item.link.classList.remove(...inactiveClasses);
+              item.link.classList.add(...activeClasses);
+              item.link.setAttribute('aria-current', 'location');
+              moveIndicator(item.link);
+            } else {
+              item.link.classList.remove(...activeClasses);
+              item.link.classList.add(...inactiveClasses);
+              item.link.removeAttribute('aria-current');
+            }
           }
         }
-      }
 
-      function syncActiveSection() {
-        rafId = 0;
-        const offset = 136;
-        const atBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        function sync() {
+          rafId = 0;
 
-        if (atBottom) {
-          applyActive(sections[sections.length - 1].id);
-          return;
-        }
-
-        let active = sections[0].id;
-        for (const item of sections) {
-          if (item.el.getBoundingClientRect().top <= offset) {
-            active = item.id;
-          } else {
-            break;
+          if (progressBar instanceof HTMLElement) {
+            const maxScroll = Math.max(
+              1,
+              document.documentElement.scrollHeight - window.innerHeight,
+            );
+            const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+            progressBar.style.transform = `scaleX(${pct})`;
           }
+
+          if (sections.length === 0) return;
+
+          const offset = 136;
+          const atBottom =
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+
+          if (atBottom) {
+            applyActive(sections[sections.length - 1].id);
+            return;
+          }
+
+          let active = sections[0].id;
+          for (const item of sections) {
+            if (item.el.getBoundingClientRect().top <= offset) {
+              active = item.id;
+            } else {
+              break;
+            }
+          }
+
+          applyActive(active);
         }
 
-        applyActive(active);
+        function scheduleSync() {
+          if (rafId) return;
+          rafId = window.requestAnimationFrame(sync);
+        }
+
+        sync();
+        // Ensure indicator aligns accurately after web fonts / layout settle
+        window.requestAnimationFrame(() => {
+          const activeItem = sections.find((s) => s.id === currentActiveId) || sections[0];
+          if (activeItem) moveIndicator(activeItem.link);
+        });
+
+        window.addEventListener('scroll', scheduleSync, { passive: true, signal });
+        window.addEventListener(
+          'resize',
+          () => {
+            currentActiveId = '';
+            scheduleSync();
+          },
+          { passive: true, signal },
+        );
+        window.addEventListener('hashchange', scheduleSync, { signal });
       }
 
-      function scheduleSync() {
-        if (rafId) return;
-        rafId = window.requestAnimationFrame(syncActiveSection);
-      }
-
-      syncActiveSection();
-      window.addEventListener('scroll', scheduleSync, { passive: true });
-      window.addEventListener('resize', scheduleSync, { passive: true });
-      window.addEventListener('hashchange', () => window.requestAnimationFrame(syncActiveSection));
-      window.addEventListener('load', syncActiveSection);
+      document.addEventListener('astro:page-load', setupProjectDetail);
+      document.addEventListener('astro:before-swap', () => {
+        if (controller) {
+          controller.abort();
+          controller = null;
+        }
+      });
     })();
   </script>
 </BaseLayout>

@@ -92,7 +92,7 @@ export const SITE = {
   bio: 'Software developer in Córdoba, Argentina focused on full-stack web apps, interactive 3D/WebAR, and desktop tooling.',
   social: {
     github: 'https://github.com/ftrubiolo',
-    linkedin: 'https://www.linkedin.com/in/facundo-rubiolo-992b8b350/',
+    linkedin: 'https://www.linkedin.com/in/facundo-rubiolo/',
     x: 'https://x.com/ftrubiolo',
   },
   nav: [

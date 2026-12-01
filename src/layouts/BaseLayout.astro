@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import { SITE, withBase } from '../config/site';
 import { DEFAULT_LANG, UI, type Lang } from '../i18n/translations';
 import AsciiBackground from '../components/AsciiBackground.astro';
@@ -55,25 +56,49 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://ftrubiol
       rel="stylesheet"
     />
 
-    <!-- Prevent flash of incorrect theme before first paint (follows system theme by default) -->
+    <ClientRouter />
+
+    <!-- Prevent flash of incorrect theme & motion state before first paint and across View Transitions -->
     <script is:inline>
       (() => {
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        let saved = null;
-        try {
-          saved = localStorage.getItem('portfolio-theme');
-        } catch {}
-        const useDark = saved === 'dark' || (saved !== 'light' && systemDark);
-        document.documentElement.classList.toggle('dark', useDark);
+        function resolveTheme() {
+          const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          let saved = null;
+          try {
+            saved = localStorage.getItem('portfolio-theme');
+          } catch {}
+          return saved === 'dark' || (saved !== 'light' && systemDark);
+        }
+
+        function applyInitialClasses(doc) {
+          const root = doc.documentElement;
+          root.classList.toggle('dark', resolveTheme());
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          root.classList.toggle('js-motion', !reduced);
+        }
+
+        applyInitialClasses(document);
+
+        if (!window.__baseThemeSwapBound) {
+          window.__baseThemeSwapBound = true;
+          document.addEventListener('astro:before-swap', (e) => {
+            if (e.newDocument) {
+              applyInitialClasses(e.newDocument);
+            }
+          });
+        }
       })();
     </script>
   </head>
   <body class="relative flex min-h-screen flex-col overflow-x-hidden">
     <AsciiBackground />
     <Navbar lang={lang} />
-    <main class="relative z-10 flex-1">
+    <main class="relative z-10 flex-1" transition:name="main-content">
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>
