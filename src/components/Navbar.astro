@@ -98,7 +98,7 @@ function isActive(href: string): boolean {
           href={altLangHref}
           aria-label={t.langSwitchAria}
           title={t.langSwitchAria}
-          class="inline-flex h-8 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] px-2 font-mono text-[11px] font-medium tracking-wider text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+          class="inline-flex h-8 items-center justify-center rounded-[var(--rei-radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 font-mono text-[11px] font-medium tracking-wider text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--selection)] hover:text-[var(--text)]"
         >
           {t.langSwitchShort}
         </a>
@@ -111,7 +111,7 @@ function isActive(href: string): boolean {
         id="expanded-mobile-menu-btn"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
-        class="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] sm:hidden cursor-pointer"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--rei-radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:bg-[var(--selection)] hover:text-[var(--text)] sm:hidden cursor-pointer"
       >
         <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
           <path d="M2 4H13M2 7.5H13M2 11H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
@@ -123,7 +123,7 @@ function isActive(href: string): boolean {
   <div
     id="expanded-mobile-menu"
     aria-hidden="true"
-    class="pointer-events-none opacity-0 -translate-y-1.5 scale-[0.98] origin-top absolute inset-x-5 top-16 rounded-[2px] border border-[var(--border)] bg-[var(--surface-solid)]/95 px-5 py-4 backdrop-blur-md transition-all duration-200 ease-out sm:hidden"
+    class="pointer-events-none opacity-0 -translate-y-1.5 scale-[0.98] origin-top absolute inset-x-5 top-16 rounded-[var(--rei-radius-md)] border border-[var(--border)] bg-[var(--surface-solid)]/95 px-5 py-4 backdrop-blur-md transition-all duration-200 ease-out sm:hidden"
   >
     <ul class="flex flex-col gap-3">
       {
@@ -255,11 +255,11 @@ function isActive(href: string): boolean {
       id="compact-menu-dropdown"
       aria-label="Compact navigation"
       aria-hidden="true"
-      class="pointer-events-none opacity-0 -translate-y-1.5 scale-[0.97] origin-top-left absolute top-full left-0 mt-2.5 w-48 rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-solid)] py-1.5 transition-all duration-200 ease-out"
+      class="pointer-events-none opacity-0 -translate-y-1.5 scale-[0.97] origin-top-left absolute top-full left-0 mt-2.5 w-48 rounded-[var(--rei-radius-md)] border border-[var(--border-strong)] bg-[var(--surface-solid)] p-1.5 transition-all duration-200 ease-out"
     >
       <a
         href={homeHref}
-        class="block px-3.5 py-2 text-xs font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-subtle)]"
+        class="block rounded-[var(--rei-radius-sm)] px-3 py-2 text-xs font-medium text-[var(--text)] transition-colors hover:bg-[var(--selection)]"
       >
         {t.nav.home}
       </a>
@@ -267,7 +267,7 @@ function isActive(href: string): boolean {
         navItems.map((item) => (
           <a
             href={withBase(item.href)}
-            class="block px-3.5 py-2 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+            class="block rounded-[var(--rei-radius-sm)] px-3 py-2 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--selection)] hover:text-[var(--text)]"
           >
             {item.label}
           </a>
@@ -276,7 +276,7 @@ function isActive(href: string): boolean {
       <div class="my-1 border-t border-[var(--border)]"></div>
       <a
         href={`mailto:${SITE.email}`}
-        class="block px-3.5 py-2 font-mono text-[11px] text-[var(--accent-ink)] dark:text-[var(--accent-bright)] transition-colors hover:bg-[var(--surface-subtle)]"
+        class="block rounded-[var(--rei-radius-sm)] px-3 py-2 font-mono text-[11px] text-[var(--accent-ink)] dark:text-[var(--accent-bright)] transition-colors hover:bg-[var(--selection)]"
       >
         {t.nav.email} ↗
       </a>

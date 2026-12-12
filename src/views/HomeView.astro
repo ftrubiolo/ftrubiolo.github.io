@@ -31,7 +31,7 @@ const recentPosts = allPosts.slice(0, 4);
       <h1
         data-text-reveal
         data-reveal-immediate
-        class="text-center text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-[42px] sm:leading-[1.12]"
+        class="font-display text-center text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-[44px] sm:leading-[1.12]"
       >
         {t.hero.headingPrefix} {SITE.author}.
       </h1>
@@ -55,7 +55,7 @@ const recentPosts = allPosts.slice(0, 4);
     <div class="content-column text-center">
       <h2
         data-text-reveal
-        class="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl"
+        class="font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl"
       >
         <a
           href={withBase(localizePath('/projects', lang))}
@@ -94,7 +94,7 @@ const recentPosts = allPosts.slice(0, 4);
     SITE.features.writing && recentPosts.length > 0 && (
       <section id="writing" class="w-full py-6 sm:py-10">
         <div class="content-column">
-          <h2 class="text-center text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+          <h2 class="font-display text-center text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
             {t.nav.writing}
           </h2>
 
@@ -102,7 +102,7 @@ const recentPosts = allPosts.slice(0, 4);
             {recentPosts.map((post) => (
               <a
                 href={withBase(`/writing/${post.id}`)}
-                class="group block py-6 transition-colors hover:bg-[var(--surface-subtle)]/55 sm:px-3 sm:-mx-3 rounded-[2px]"
+                class="group block py-6 transition-colors hover:bg-[var(--selection)]/60 sm:px-3 sm:-mx-3 rounded-[var(--rei-radius-sm)]"
               >
                 <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[var(--text-muted)]">
                   <span class="text-[var(--accent-ink)] dark:text-[var(--accent-bright)]">
@@ -145,7 +145,7 @@ const recentPosts = allPosts.slice(0, 4);
     SITE.features.experience && (
       <section id="experience" class="w-full py-6 sm:py-10">
         <div class="content-column">
-          <h2 class="text-center text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+          <h2 class="font-display text-center text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
             {t.sections.experience}
           </h2>
 
@@ -183,10 +183,10 @@ const recentPosts = allPosts.slice(0, 4);
   <!-- Contact: full-width section, 680px column -->
   <section id="contact" class="w-full pt-6 pb-8 sm:pt-10">
     <div class="content-column" data-reveal>
-      <div class="surface-card rounded-[2px] p-6 sm:p-8 text-center">
+      <div class="surface-card rounded-[var(--rei-radius-lg)] p-6 sm:p-8 text-center">
         <h2
           data-text-reveal
-          class="text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl"
+          class="font-display text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl"
         >
           {t.sections.contactTitle}
         </h2>

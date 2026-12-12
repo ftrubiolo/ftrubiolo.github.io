@@ -9,27 +9,27 @@ const { title, category, tone = 'emerald' } = Astro.props;
 
 const toneMap = {
   emerald: {
-    stroke: '#41c9b4',
-    bg: 'from-[#41c9b4]/14 via-transparent to-[#2cb696]/8',
+    stroke: 'var(--rei-accent)',
+    bg: 'from-[var(--rei-accent)]/14 via-transparent to-[var(--rei-cyan)]/8',
   },
   slate: {
-    stroke: '#64748b',
-    bg: 'from-slate-500/14 via-transparent to-slate-400/8',
+    stroke: 'var(--rei-muted)',
+    bg: 'from-[var(--rei-muted)]/14 via-transparent to-[var(--rei-blue)]/8',
   },
   indigo: {
-    stroke: '#5b6ee1',
-    bg: 'from-indigo-500/14 via-transparent to-indigo-400/8',
+    stroke: 'var(--rei-magenta)',
+    bg: 'from-[var(--rei-magenta)]/14 via-transparent to-[var(--rei-accent)]/8',
   },
   charcoal: {
-    stroke: '#41c9b4',
-    bg: 'from-zinc-500/14 via-transparent to-[#41c9b4]/10',
+    stroke: 'var(--rei-cyan)',
+    bg: 'from-[var(--rei-text-secondary)]/12 via-transparent to-[var(--rei-accent)]/10',
   },
 }[tone];
 ---
 
 <div
   class:list={[
-    'relative aspect-[16/8] w-full overflow-hidden rounded-[3px] border border-[var(--border)] bg-gradient-to-br',
+    'relative aspect-[16/8] w-full overflow-hidden rounded-[var(--rei-radius-lg)] border border-[var(--border)] bg-gradient-to-br',
     toneMap.bg,
   ]}
 >
@@ -63,7 +63,7 @@ const toneMap = {
 
   <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-7">
     <div>
-      <span class="rounded-[2px] border border-[var(--border)] bg-[var(--surface-solid)]/90 px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
+      <span class="rounded-[var(--rei-radius-sm)] border border-[var(--border)] bg-[var(--surface-solid)]/90 px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
         {category}
       </span>
     </div>

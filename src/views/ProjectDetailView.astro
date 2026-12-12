@@ -126,7 +126,7 @@ const images =
           <span aria-hidden="true" class="text-[var(--border-strong)]">/</span>
           <span data-ascii-decode data-ascii-duration="320" data-ascii-delay="60">{year}</span>
           <span aria-hidden="true" class="text-[var(--border-strong)]">/</span>
-          <span class="inline-flex items-center gap-2 rounded-[2px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[var(--accent-ink)] dark:text-[var(--accent-bright)]">
+          <span class="inline-flex items-center gap-2 rounded-[var(--rei-radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[var(--accent-ink)] dark:text-[var(--accent-bright)]">
             <span class="status-dot" aria-hidden="true"></span>
             <span data-ascii-decode data-ascii-duration="340" data-ascii-delay="100">{status}</span>
           </span>
@@ -135,7 +135,7 @@ const images =
         <h1
           data-text-reveal
           data-reveal-immediate
-          class="mt-6 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl"
+          class="font-display mt-6 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl"
         >
           {title}
         </h1>
@@ -193,7 +193,7 @@ const images =
           {images.map((img, idx) => (
             <figure data-reveal={idx > 0 ? '' : undefined}>
               <div
-                class="overflow-hidden rounded-[3px] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
+                class="overflow-hidden rounded-[var(--rei-radius-lg)] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
                 transition:name={idx === 0 ? `project-media-${slug}` : undefined}
               >
                 <img
@@ -217,7 +217,7 @@ const images =
     {
       metrics.length > 0 && (
         <section id="metrics" class="content-column mt-8 scroll-mt-24">
-          <div class="surface-card rounded-[3px] p-5 sm:p-7" data-reveal data-metrics-group>
+          <div class="surface-card rounded-[var(--rei-radius-md)] p-5 sm:p-7" data-reveal data-metrics-group>
             <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <h2
                 data-ascii-decode

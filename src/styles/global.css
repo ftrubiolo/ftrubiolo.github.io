@@ -3,49 +3,127 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Instrument Sans", "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Sans", "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* rei-kit base tokens (typography, radii, spacing) */
 :root {
-  --bg: #fcfcfd;
-  --surface: rgba(255, 255, 255, 0.80);
-  --surface-solid: #ffffff;
-  --surface-subtle: rgba(244, 246, 248, 0.72);
-  --text: #181a1b;
-  --text-secondary: #4a525a;
-  --text-muted: #6c747c;
-  --border: rgba(24, 26, 27, 0.10);
-  --border-strong: rgba(24, 26, 27, 0.24);
-  --accent: #2cb696;
-  --accent-hover: #239b7f;
-  --accent-bright: #41c9b4;
-  --accent-soft: rgba(65, 201, 180, 0.11);
-  --accent-ink: #115e4e;
-  --ascii-color: rgba(24, 26, 27, 0.085);
-  --ascii-accent: rgba(44, 182, 150, 0.24);
-  --code-bg: #f6f8fa;
+  --rei-font-sans: "Instrument Sans", "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
+  --rei-font-display: "Bricolage Grotesque", "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
+  --rei-font-mono: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --rei-radius-sm: 6px;
+  --rei-radius-md: 10px;
+  --rei-radius-lg: 14px;
+  --rei-radius-full: 9999px;
+  --rei-space: 4px;
+}
+
+/* rei-kit sharp corners option */
+[data-corners="sharp"] {
+  --rei-radius-xs: 1px;
+  --rei-radius-sm: 2px;
+  --rei-radius-md: 3px;
+  --rei-radius-lg: 3px;
+}
+
+/* Light theme — Rose Paper (rei-kit) */
+:root,
+[data-theme="light"] {
+  --rei-bg-deep: #e8e0d8;
+  --rei-bg-subtle: #f3ece5;
+  --rei-bg: #faf4ed;
+  --rei-surface: #fffcf8;
+  --rei-selection: #e6deda;
+  --rei-border: #e5dcd4;
+
+  --rei-text: #433e59;
+  --rei-text-secondary: #6e6885;
+  --rei-muted: #8f89a3;
+
+  --rei-accent: #51939e;
+  --rei-accent-text: #fffcf8;
+
+  --rei-red: #c95462;
+  --rei-orange: #d1713b;
+  --rei-yellow: #be7e14;
+  --rei-green: #6d8f3b;
+  --rei-cyan: #4c967f;
+  --rei-blue: #51939e;
+  --rei-magenta: #9d6ea2;
+
+  /* Site semantic mappings */
+  --bg: var(--rei-bg);
+  --bg-deep: var(--rei-bg-deep);
+  --surface: rgba(255, 252, 248, 0.84);
+  --surface-solid: var(--rei-surface);
+  --surface-subtle: var(--rei-bg-subtle);
+  --selection: var(--rei-selection);
+  --text: var(--rei-text);
+  --text-secondary: var(--rei-text-secondary);
+  --text-muted: var(--rei-muted);
+  --border: var(--rei-border);
+  --border-strong: #cfc4bb;
+  --accent: var(--rei-accent);
+  --accent-hover: #427d87;
+  --accent-bright: var(--rei-accent);
+  --accent-soft: rgba(81, 147, 158, 0.11);
+  --accent-ink: #396f78;
+  --accent-text: var(--rei-accent-text);
+  --ascii-color: rgba(67, 62, 89, 0.085);
+  --ascii-accent: rgba(81, 147, 158, 0.24);
+  --code-bg: var(--rei-bg-subtle);
   color-scheme: light;
 }
 
-:root.dark {
-  --bg: #1e2123;
-  --surface: rgba(36, 40, 43, 0.82);
-  --surface-solid: #24282b;
-  --surface-subtle: rgba(44, 48, 52, 0.75);
-  --text: #e7e9eb;
-  --text-secondary: #b6bec5;
-  --text-muted: #868f97;
-  --border: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.24);
-  --accent: #41c9b4;
-  --accent-hover: #53d6c2;
-  --accent-bright: #5ad8c4;
-  --accent-soft: rgba(65, 201, 180, 0.14);
-  --accent-ink: #9bf0e2;
-  --ascii-color: rgba(231, 233, 235, 0.07);
-  --ascii-accent: rgba(65, 201, 180, 0.25);
-  --code-bg: #181a1c;
+/* Dark theme — Graphite (rei-kit) */
+:root.dark,
+[data-theme="dark"] {
+  --rei-bg-deep: #121315;
+  --rei-bg-subtle: #16171a;
+  --rei-bg: #1b1c1f;
+  --rei-surface: #24262b;
+  --rei-selection: #32353d;
+  --rei-border: #2c2f36;
+
+  --rei-text: #f0e4c8;
+  --rei-text-secondary: #b8ae97;
+  --rei-muted: #8a857e;
+
+  --rei-accent: #68a8a3;
+  --rei-accent-text: #121417;
+
+  --rei-red: #f0544c;
+  --rei-orange: #f68736;
+  --rei-yellow: #fabd2f;
+  --rei-green: #b8bb26;
+  --rei-cyan: #8ec07c;
+  --rei-blue: #7cb0ab;
+  --rei-magenta: #d3869b;
+
+  /* Site semantic mappings */
+  --bg: var(--rei-bg);
+  --bg-deep: var(--rei-bg-deep);
+  --surface: rgba(36, 38, 43, 0.84);
+  --surface-solid: var(--rei-surface);
+  --surface-subtle: var(--rei-bg-subtle);
+  --selection: var(--rei-selection);
+  --text: var(--rei-text);
+  --text-secondary: var(--rei-text-secondary);
+  --text-muted: var(--rei-muted);
+  --border: var(--rei-border);
+  --border-strong: #3e424c;
+  --accent: var(--rei-accent);
+  --accent-hover: var(--rei-blue);
+  --accent-bright: var(--rei-blue);
+  --accent-soft: rgba(104, 168, 163, 0.14);
+  --accent-ink: var(--rei-blue);
+  --accent-text: var(--rei-accent-text);
+  --ascii-color: rgba(240, 228, 200, 0.075);
+  --ascii-accent: rgba(104, 168, 163, 0.25);
+  --code-bg: var(--rei-bg-subtle);
   color-scheme: dark;
 }
 
@@ -62,12 +140,18 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--text);
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 ::selection {
-  background-color: var(--accent-soft);
+  background-color: var(--selection);
   color: var(--text);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Shiki dual-theme support */
@@ -103,19 +187,20 @@ html:not(.dark) .astro-code span {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 2px;
+  border-radius: var(--rei-radius-sm);
   border: 1px solid var(--border-strong);
   background-color: var(--surface-solid);
   color: var(--text);
   font-size: 0.875rem;
   font-weight: 500;
   padding: 0.55rem 1.05rem;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 140ms var(--ease-out-expo);
 }
 
 .btn-sharp:hover {
-  border-color: var(--text);
-  background-color: var(--surface-subtle);
+  border-color: var(--accent);
+  background-color: var(--selection);
+  transform: translateY(-1px);
 }
 
 .btn-accent {
@@ -123,19 +208,20 @@ html:not(.dark) .astro-code span {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 2px;
+  border-radius: var(--rei-radius-sm);
   border: 1px solid var(--accent);
   background-color: var(--accent);
-  color: #0e1715;
+  color: var(--accent-text);
   font-size: 0.875rem;
   font-weight: 600;
   padding: 0.55rem 1.05rem;
-  transition: border-color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, filter 140ms ease, transform 140ms var(--ease-out-expo);
 }
 
 .btn-accent:hover {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 /* Full-width sections with clamp-constrained editorial & breakout columns */
@@ -175,9 +261,10 @@ html:not(.dark) .astro-code span {
 .reading-prose h2 {
   margin-top: 2.75rem;
   margin-bottom: 0.9rem;
-  font-size: 1.45rem;
-  line-height: 1.3;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.28;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
   scroll-margin-top: 5.5rem;
@@ -186,8 +273,9 @@ html:not(.dark) .astro-code span {
 .reading-prose h3 {
   margin-top: 2.1rem;
   margin-bottom: 0.65rem;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.38;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--text);
@@ -260,8 +348,8 @@ html:not(.dark) .astro-code span {
 .reading-prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  padding: 0.14em 0.4em;
-  border-radius: 3px;
+  padding: 0.14em 0.42em;
+  border-radius: var(--rei-radius-sm);
   border: 1px solid var(--border);
   background-color: var(--surface-subtle);
   color: var(--text);
@@ -270,7 +358,7 @@ html:not(.dark) .astro-code span {
 .reading-prose pre {
   margin-block: 1.75rem;
   padding: 1.1rem 1.25rem;
-  border-radius: 3px;
+  border-radius: var(--rei-radius-md);
   border: 1px solid var(--border);
   overflow-x: auto;
   font-family: var(--font-mono);
@@ -303,7 +391,7 @@ html:not(.dark) .astro-code span {
 
 .reading-prose img {
   width: 100%;
-  border-radius: 3px;
+  border-radius: var(--rei-radius-lg);
   border: 1px solid var(--border);
   margin-block: 1.75rem;
 }

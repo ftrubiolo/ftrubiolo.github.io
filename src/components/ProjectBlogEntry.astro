@@ -44,7 +44,7 @@ const images =
 <article class="w-full">
   <!-- Centered blog-style project header inside clamp(0px, 95vw, 680px) -->
   <div class="content-column text-center" data-reveal>
-    <h3 class="inline-block rounded-[2px] border border-[var(--border-strong)] bg-[var(--text)] px-3.5 py-1 text-lg font-semibold tracking-tight text-[var(--bg)] sm:text-xl transition-transform duration-200 hover:-translate-y-0.5">
+    <h3 class="inline-block rounded-[var(--rei-radius-sm)] border border-[var(--border-strong)] bg-[var(--text)] px-3.5 py-1 font-display text-lg font-semibold tracking-tight text-[var(--bg)] sm:text-xl transition-transform duration-200 hover:-translate-y-0.5">
       <a href={href} class="hover:opacity-85 transition-opacity">
         {title}
       </a>
@@ -113,7 +113,7 @@ const images =
   <div class="content-column mt-6 space-y-4">
     {
       metrics.length > 0 && (
-        <div class="surface-card rounded-[3px] p-5 sm:p-6" data-reveal data-metrics-group>
+        <div class="surface-card rounded-[var(--rei-radius-md)] p-5 sm:p-6" data-reveal data-metrics-group>
           <div class="space-y-3">
             {metrics.map((metric) => (
               <div class="grid grid-cols-12 items-center gap-3 text-xs">
@@ -146,7 +146,7 @@ const images =
     <dl
       data-reveal
       style="--reveal-delay: 80ms"
-      class="surface-card grid grid-cols-1 divide-y divide-[var(--border)] rounded-[3px] text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+      class="surface-card grid grid-cols-1 divide-y divide-[var(--border)] rounded-[var(--rei-radius-md)] text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
     >
       <div class="px-4 py-3">
         <dt class="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{t.role}</dt>

@@ -17,8 +17,8 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       themes: {
-        light: 'github-light',
-        dark: 'github-dark-dimmed',
+        light: 'rose-pine-dawn',
+        dark: 'gruvbox-dark-medium',
       },
     },
   },

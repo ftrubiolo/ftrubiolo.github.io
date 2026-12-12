@@ -25,7 +25,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://ftrubiol
 ---
 
 <!doctype html>
-<html lang={UI[lang].htmlLang}>
+<html lang={UI[lang].htmlLang} data-corners="sharp">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,7 +52,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://ftrubiol
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -72,7 +72,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://ftrubiol
 
         function applyInitialClasses(doc) {
           const root = doc.documentElement;
-          root.classList.toggle('dark', resolveTheme());
+          const isDark = resolveTheme();
+          root.classList.toggle('dark', isDark);
+          root.setAttribute('data-theme', isDark ? 'dark' : 'light');
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           root.classList.toggle('js-motion', !reduced);
         }

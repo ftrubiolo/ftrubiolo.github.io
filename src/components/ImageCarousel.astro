@@ -21,7 +21,7 @@ const firstCaption = images[0]?.caption ?? '';
   images.length === 1 && (
     <figure class="wide-column mt-8">
       <div
-        class="overflow-hidden rounded-[3px] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
+        class="overflow-hidden rounded-[var(--rei-radius-lg)] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
         transition:name={transitionName}
       >
         <img
@@ -50,7 +50,7 @@ const firstCaption = images[0]?.caption ?? '';
       data-count={images.length}
     >
       <div
-        class="group relative overflow-hidden rounded-[3px] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
+        class="group relative overflow-hidden rounded-[var(--rei-radius-lg)] border border-[var(--border)] transition-colors duration-200 hover:border-[var(--border-strong)]"
         transition:name={transitionName}
       >
         <div
@@ -73,7 +73,7 @@ const firstCaption = images[0]?.caption ?? '';
           type="button"
           data-carousel-prev
           aria-label="Previous image"
-          class="group/btn absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer"
+          class="group/btn absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[var(--rei-radius-sm)] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)] hover:bg-[var(--selection)] hover:text-[var(--accent)] active:scale-95 cursor-pointer"
         >
           <svg
             width="14"
@@ -91,7 +91,7 @@ const firstCaption = images[0]?.caption ?? '';
           type="button"
           data-carousel-next
           aria-label="Next image"
-          class="group/btn absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer"
+          class="group/btn absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[var(--rei-radius-sm)] border border-[var(--border-strong)] bg-[var(--surface-solid)]/90 text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)] hover:bg-[var(--selection)] hover:text-[var(--accent)] active:scale-95 cursor-pointer"
         >
           <svg
             width="14"
